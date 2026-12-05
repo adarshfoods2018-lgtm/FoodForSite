@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Kerala Spices – Adarsh Foods | Direct Order</title>
+<meta name="description" content="Order pure whole Kerala spices online from Adarsh Foods. Black pepper, green cardamom, cloves, cumin, star anise, and bay leaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="main-nav">
+      <a class="brand" href="index.html">
+        <img src="logo.webp" alt="Adarsh Foods Logo" width="52" height="52">
+        <div class="brand-text">
+          <strong>Adarsh Foods</strong>
+          <span>Essence of Kerala Spices</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop Spices</a>
+        <a href="about.html">About &amp; Quality</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn" href="shop.html">Order Online</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="shop-header">
+    <div>
+      <h1>Shop Whole Spices</h1>
+      <p>Select pack weights and quantities, then send your order directly via WhatsApp.</p>
+    </div>
+    <a class="btn" href="#checkout">Your Order (<span id="count">0</span>)</a>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="checkout" id="checkout" aria-label="Order form">
+    <div>
+      <h2>1. Your Order</h2>
+      <div id="bag"></div>
+    </div>
+    <form id="form" novalidate>
+      <h2>2. Delivery Details</h2>
+      <label>Full Name *<input name="name" required autocomplete="name"></label>
+      <label>Phone / WhatsApp Number *<input name="phone" type="tel" required autocomplete="tel" placeholder="10-digit mobile"></label>
+      <label>Street Address &amp; Landmark *<textarea name="addr" required autocomplete="street-address"></textarea></label>
+      <div class="row">
+        <label>City *<input name="city" required autocomplete="address-level2"></label>
+        <label>Pincode *<input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="postal-code"></label>
+      </div>
+      <div class="pay" role="radiogroup" aria-label="Payment method">
+        <label><input type="radio" name="pay" value="UPI" checked> Pay via UPI</label>
+        <label><input type="radio" name="pay" value="Cash on Delivery"> Cash on Delivery</label>
+      </div>
+      <button class="btn" type="submit" id="send" style="width:100%">Send Order on WhatsApp</button>
+      <p class="note">Opens WhatsApp with your itemized order ready to send. Delivery charges (if applicable) are confirmed before payment. By ordering, you agree to our <a href="terms-and-conditions.html" style="color:var(--gold)">Terms</a> &amp; <a href="shipping-and-returns.html" style="color:var(--gold)">Shipping Policy</a>.</p>
+    </form>
+  </section>
+</main>
+
+<dialog id="box">
+  <div class="frame"><img id="boxImg" alt=""></div>
+  <div class="cap"><strong id="boxTitle"></strong><button class="btn alt" id="closeBox">Close</button></div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Adarsh Foods</h4>
+        <p>Essence of Kerala Spices &amp; Coconut Oil.<br>Marketed &amp; Packed by Adarsh Foods.</p>
+        <p style="margin-top:8px;"><strong>FSSAI Lic. No.:</strong> 21226009003825</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop Spices</a></li>
+          <li><a href="about.html">About &amp; FSSAI Details</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies &amp; Compliance</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="shipping-and-returns.html">Shipping, Refund &amp; Cancellation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Registered Office</h4>
+        <p>#48, G8, Ahad Opus, Doddakannelli,<br>Carmelaram, Bangalore - 560035,<br>Karnataka, India</p>
+        <p style="margin-top:8px;">Email: <a href="mailto:adarshfoodss@gmail.com">adarshfoodss@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Adarsh Foods. All rights reserved.</span>
+      <span>Instagram: @adarshfoodsofficial</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const PHONE = "91XXXXXXXXXX"; // Replace with your active WhatsApp business number
+
+const ITEMS = [
+  {id:"pepper", name:"Black Pepper", sub:"Whole sun-dried peppercorns", img:"pepper.jpg",
+    packs:[{w:"50g", p:160}, {w:"100g", p:300}]},
+  {id:"cardamom", name:"Green Cardamom", sub:"7.5mm bold aromatic pods", img:"cardamom.jpg",
+    packs:[{w:"50g", p:340}]},
+  {id:"cloves", name:"Cloves", sub:"Hand-picked whole buds", img:"cloves.jpg",
+    packs:[{w:"50g", p:165}]},
+  {id:"cumin", name:"Cumin Seeds", sub:"Clean whole jeera", img:"cumin.jpg",
+    packs:[{w:"50g", p:110}, {w:"100g", p:210}]},
+  {id:"anise", name:"Star Anise", sub:"Whole chakri phool", img:"anise.jpg",
+    packs:[{w:"25g", p:110}]},
+  {id:"bay", name:"Bay Leaves", sub:"Fragrant whole tej patta", img:"bay.jpg",
+    packs:[{w:"25g", p:85}]}
+];
+
+const sel = Object.fromEntries(ITEMS.map(i => [i.id, 0]));
+const bag = new Map();
+const grid = document.getElementById("grid");
+
+function render() {
+  grid.innerHTML = ITEMS.map(item => {
+    const pk = item.packs[sel[item.id]];
+    const key = item.id + ":" + pk.w;
+    const q = bag.get(key)?.q || 0;
+    const pills = item.packs.length > 1
+      ? `<div class="pills" role="group" aria-label="Pack weight">${
+          item.packs.map((p, idx) => `<button type="button" data-pick="${item.id}:${idx}" aria-pressed="${idx===sel[item.id]}">${p.w} · ₹${p.p}</button>`).join("")
+        }</div>`
+      : `<div class="pills"><button type="button" aria-pressed="true">${pk.w} pack</button></div>`;
+    return `<article class="card">
+      <button class="shot" type="button" data-zoom="${item.id}" aria-label="View ${item.name} pouch">
+        <img src="${item.img}" alt="${item.name} ${pk.w} pouch" loading="lazy">
+        <span>Tap to zoom</span>
+      </button>
+      <div class="info">
+        <div>
+          <h3>${item.name}</h3>
+          <p>${item.sub}</p>
+          ${pills}
+        </div>
+        <div class="buy">
+          <div class="price">₹${pk.p}<small>incl. all taxes</small></div>
+          <div class="qty">
+            <button type="button" data-act="dec" data-key="${key}" aria-label="Remove one">−</button>
+            <span aria-live="polite">${q}</span>
+            <button type="button" data-act="inc" data-key="${key}" aria-label="Add one">+</button>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join("") + `<article class="card coming">
+    <div class="shot" style="cursor:default"><span style="position:static;background:none;color:#3d2f14;font:700 1.4rem Fraunces,serif">Pure Coconut Oil</span></div>
+    <div class="info">
+      <div><h3>Cold-Pressed Coconut Oil</h3><p>Pressed from sun-dried Kerala copra. Launching soon.</p></div>
+      <div class="buy"><span class="tag">Coming soon</span></div>
+    </div>
+  </article>`;
+  renderBag();
+}
+
+function renderBag() {
+  const el = document.getElementById("bag");
+  let total = 0, count = 0;
+  const rows = [];
+  bag.forEach((v, k) => {
+    if (!v.q) return;
+    total += v.p * v.q; count += v.q;
+    rows.push(`<li><span><strong>${v.name}</strong> (${v.w}) × ${v.q}</span><span>₹${v.p * v.q} <button type="button" data-del="${k}">Remove</button></span></li>`);
+  });
+  document.getElementById("count").textContent = count;
+  document.getElementById("send").disabled = count === 0;
+  el.innerHTML = rows.length
+    ? `<ul class="bag-list">${rows.join("")}</ul><div class="total"><span>Subtotal</span><span>₹${total}</span></div>`
+    : `<p class="empty">Your bag is empty. Tap + on any spice to add it.</p>`;
+}
+
+grid.addEventListener("click", e => {
+  const pick = e.target.closest("[data-pick]");
+  if (pick) { const [id, i] = pick.dataset.pick.split(":"); sel[id] = +i; render(); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) {
+    const key = act.dataset.key;
+    const [id, w] = key.split(":");
+    const item = ITEMS.find(x => x.id === id);
+    const pk = item.packs.find(x => x.w === w);
+    const cur = bag.get(key) || {name:item.name, w, p:pk.p, q:0};
+    cur.q = Math.max(0, cur.q + (act.dataset.act === "inc" ? 1 : -1));
+    cur.q ? bag.set(key, cur) : bag.delete(key);
+    render(); return;
+  }
+  const zoom = e.target.closest("[data-zoom]");
+  if (zoom) {
+    const item = ITEMS.find(x => x.id === zoom.dataset.zoom);
+    document.getElementById("boxImg").src = item.img;
+    document.getElementById("boxImg").alt = item.name;
+    document.getElementById("boxTitle").textContent = item.name;
+    document.getElementById("box").showModal();
+  }
+});
+
+document.getElementById("bag").addEventListener("click", e => {
+  const d = e.target.closest("[data-del]");
+  if (d) { bag.delete(d.dataset.del); render(); }
+});
+
+const box = document.getElementById("box");
+document.getElementById("closeBox").onclick = () => box.close();
+box.addEventListener("click", e => { if (e.target === box) box.close(); });
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!e.target.reportValidity()) return;
+  const f = new FormData(e.target);
+  const lines = []; let total = 0;
+  bag.forEach(v => { if (v.q) { lines.push(`• ${v.name} (${v.w}) x ${v.q} = ₹${v.p*v.q}`); total += v.p*v.q; } });
+  if (!lines.length) return;
+  const msg = [
+    "*New Order – Adarsh Foods*", "",
+    ...lines, "",
+    `*Subtotal:* ₹${total}`,
+    `*Payment:* ${f.get("pay")}`, "",
+    "*Deliver to:*",
+    f.get("name"), f.get("phone"),
+    `${f.get("addr")}, ${f.get("city")} - ${f.get("pin")}`
+  ].join("\n");
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+render();
+</script>
+</body>
+</html>
